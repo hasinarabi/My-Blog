@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasin Arabi — Links & Journal</title>
+  <style>
+    :root {
+      --bg-void: #080b10;
+      --bg-card: rgba(13, 18, 27, 0.34);
+      --bg-surface: rgba(20, 28, 42, 0.36);
+      --bg-surface-hover: rgba(34, 46, 68, 0.58);
+      --border: rgba(226, 232, 240, 0.16);
+      --border-strong: rgba(125, 211, 252, 0.38);
+      --text: #f8fafc;
+      --muted: rgba(203, 213, 225, 0.78);
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.16);
+      --danger: #fca5a5;
+      --ok: #86efac;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-void);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* --- Background Video & Light Scrim --- */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #07090e;
+    }
+
+    #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.95) contrast(1.04) brightness(0.78);
+    }
+
+    .bg-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(15, 23, 42, 0.14), rgba(6, 9, 14, 0.52) 82%),
+        linear-gradient(180deg, rgba(7, 10, 16, 0.22) 0%, rgba(7, 10, 16, 0.52) 100%);
+    }
+
+    /* --- Fixed Corner Sound Button --- */
+    .corner-sound-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      background: rgba(13, 18, 27, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .corner-sound-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(20, 28, 42, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .corner-sound-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* --- Page Shell --- */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 64px;
+    }
+
+    .profile-shell {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px 18px 24px;
+      box-shadow: var(--shadow);
+      transition: max-width 0.25s ease;
+    }
+
+    .profile-shell.wide-mode {
+      max-width: 920px;
+    }
+
+    /* --- Audio Queue Strip --- */
+    .media-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(226, 232, 240, 0.12);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      font-size: 0.76rem;
+    }
+
+    .track-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-label {
+      color: var(--muted);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .track-title {
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .media-controls {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: rgba(15, 23, 42, 0.34);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mini-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* --- Profile Header --- */
+    .hero {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .avatar-ring {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.65), rgba(226, 232, 240, 0.18));
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      background: rgba(20, 27, 39, 0.5);
+    }
+
+    .handle-name {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .bio-line {
+      margin: 6px auto 12px;
+      max-width: 360px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .bio-email {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(226, 232, 240, 0.45);
+    }
+
+    .bio-email:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .socials-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(20, 28, 42, 0.34);
+      border: 1px solid rgba(226, 232, 240, 0.15);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-chip:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* --- Blended Section Tabs --- */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.14);
+      border-radius: 0;
+      padding: 0 2px 10px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-tab.active {
+      background: rgba(125, 211, 252, 0.14);
+      color: var(--accent);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    /* --- Links Cards --- */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .link-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .link-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .link-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    /* --- Inputs & Buttons --- */
+    .box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .box-title {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .hint {
+      margin: 0 0 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      background: rgba(8, 12, 19, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: rgba(125, 211, 252, 0.26);
+    }
+
+    .btn.secondary {
+      background: rgba(15, 23, 42, 0.42);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn.danger {
+      background: rgba(248, 113, 113, 0.16);
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    /* --- Whiteboard (Drop a Msg) --- */
+    .board-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .board-viewport {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 20, 0.52);
+      backdrop-filter: blur(8px);
+    }
+
+    .whiteboard-canvas {
+      position: relative;
+      width: 2000px;
+      height: 1400px;
+      background-color: rgba(9, 13, 20, 0.42);
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      cursor: crosshair;
+    }
+
+    .sticky-note {
+      position: absolute;
+      min-width: 150px;
+      max-width: 240px;
+      background: rgba(15, 23, 36, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(125, 211, 252, 0.38);
+      border-radius: 12px;
+      padding: 9px 11px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .sticky-note:active {
+      cursor: grabbing;
+    }
+
+    .sticky-author {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .sticky-text {
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+
+    .sticky-time {
+      margin-top: 5px;
+      font-size: 0.64rem;
+      color: var(--muted);
+    }
+
+    .sticky-del {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .sticky-del:hover {
+      color: var(--danger);
+    }
+
+    /* --- Personal Journal --- */
+    .entry-card {
+      background: rgba(10, 14, 22, 0.44);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .entry-date {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .entry-body {
+      font-size: 0.83rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+
+    .status-msg {
+      font-size: 0.74rem;
+      color: var(--ok);
+      min-height: 18px;
+    }
+
+    .footer-area {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(13, 18, 27, 0.38);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .media-toggle-link {
+      background: transparent;
+      border: none;
+      color: rgba(226, 232, 240, 0.65);
+      font-size: 0.68rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .media-toggle-link:hover,
+    .media-toggle-link.active {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage">
+    <video id="bg-video" autoplay loop muted playsinline>
+      <source src="retro-cyberpunk.1920x1080.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-scrim"></div>
+  </div>
+
+  <!-- Fixed Corner Mute/Unmute Control -->
+  <button type="button" class="corner-sound-btn" id="corner-sound-btn" title="Mute or Unmute background sound">
+    ♪ Unmute
+  </button>
+
+  <div class="page-wrap">
+    <main class="profile-shell" id="profile-shell">
+      <!-- Audio Playlist Strip -->
+      <div class="media-bar">
+        <div class="track-meta">
+          <div class="track-label">Background Audio Queue</div>
+          <div class="track-title" id="track-title">Loading playlist...</div>
+        </div>
+        <div class="media-controls">
+          <button type="button" class="mini-btn" id="next-track-btn">Next ♪</button>
+          <button type="button" class="mini-btn" id="media-drawer-btn" style="display: none;">+ Media</button>
+        </div>
+      </div>
+
+      <!-- Hidden Media Manager Drawer (toggled via Media Edit toggle) -->
+      <div class="box" id="media-drawer" style="display: none;">
+        <h3 class="box-title">Add Background Video or Music Track</h3>
+        <p class="hint">
+          Paste a direct <code>.mp4</code> or <code>.mp3</code> URL, or pick local files from your device to test in this browser session.
+        </p>
+        <input type="url" id="new-media-url" placeholder="https://example.com/video.mp4 or song.mp3" />
+        <select id="new-media-type">
+          <option value="audio">Add to Music Queue (plays in order)</option>
+          <option value="video">Add to Background Videos</option>
+        </select>
+        <div class="btn-row">
+          <button type="button" class="btn" id="add-media-url-btn">Add URL</button>
+          <label class="btn secondary" style="cursor: pointer;">
+            Pick Local File
+            <input type="file" id="local-media-file" accept="video/*,audio/*" hidden />
+          </label>
+        </div>
+        <div class="status-msg" id="media-status"></div>
+      </div>
+
+      <!-- Profile Header -->
+      <header class="hero">
+        <div class="avatar-ring">
+          <img
+            id="avatar-img"
+            class="avatar"
+            src="https://avatars.githubusercontent.com/u/361633145?s=512&v=4"
+            alt="Hasin Arabi"
+          />
+        </div>
+        <h1 class="handle-name">Hasin Arabi</h1>
+        <p class="bio-line">
+          Hi this is my personal blog/websites . You will find my works here . Contact me -
+          <a class="bio-email" href="mailto:apexwebsbd@gmail.com">apexwebsbd@gmail.com</a>
+        </p>
+
+        <div class="socials-row">
+          <a class="social-chip" href="https://www.instagram.com/szeexa/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="social-chip" href="https://x.com/ApexWeb_BD" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="social-chip" href="https://www.tiktok.com/@star_night_58" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+      </header>
+
+      <!-- Blended Section Tabs -->
+      <nav class="nav-tabs" aria-label="Sections">
+        <button type="button" class="nav-tab active" data-section="links-sec">Links</button>
+        <button type="button" class="nav-tab" data-section="socials-sec">Socials</button>
+        <button type="button" class="nav-tab" data-section="board-sec">Drop a Msg</button>
+        <button type="button" class="nav-tab" data-section="journal-sec">Journal</button>
+      </nav>
+
+      <!-- 1. Links Section -->
+      <section id="links-sec" class="section-panel active">
+        <div class="link-stack">
+          <a class="link-card" href="https://github.com/hasinarabi" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">⌘</div>
+              <div>
+                <div class="link-title">GitHub</div>
+                <div class="link-sub">Code, repos &amp; builds</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://vsco.co/a4rabiiiiiiiiiiii" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">◐</div>
+              <div>
+                <div class="link-title">VSCO / Photography</div>
+                <div class="link-sub">vsco.co/a4rabiiiiiiiiiiii</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://hasinarabi.github.io/calculator/" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">∑</div>
+              <div>
+                <div class="link-title">Pro Calculator</div>
+                <div class="link-sub">Scientific calc, converter &amp; solver</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Socials Section -->
+      <section id="socials-sec" class="section-panel">
+        <div class="link-stack">
+          <a class="link-card" href="https://www.instagram.com/szeexa/" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">IG</div>
+              <div>
+                <div class="link-title">Instagram</div>
+                <div class="link-sub">@szeexa</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://x.com/ApexWeb_BD" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">𝕏</div>
+              <div>
+                <div class="link-title">X (Twitter)</div>
+                <div class="link-sub">@ApexWeb_BD</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <a class="link-card" href="https://www.tiktok.com/@star_night_58" target="_blank" rel="noopener noreferrer">
+            <div class="link-left">
+              <div class="link-icon">TT</div>
+              <div>
+                <div class="link-title">TikTok</div>
+                <div class="link-sub">@star_night_58</div>
+              </div>
+            </div>
+            <span class="link-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Drop a Msg (Large Whiteboard) -->
+      <section id="board-sec" class="section-panel">
+        <div class="board-toolbar">
+          <p class="hint" style="margin: 0;">
+            Click anywhere on the big board to drop a note, or drag existing notes around.
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn secondary" id="center-board-btn">Center View</button>
+            <button type="button" class="btn danger" id="clear-board-btn">Clear Board</button>
+          </div>
+        </div>
+
+        <div class="board-viewport" id="board-viewport">
+          <div class="whiteboard-canvas" id="whiteboard-canvas"></div>
+        </div>
+        <div class="status-msg" id="board-status"></div>
+      </section>
+
+      <!-- 4. Personal Journal (Browser Drafts & Entries) -->
+      <section id="journal-sec" class="section-panel">
+        <div class="box">
+          <h3 class="box-title">Personal Journal &amp; Drafts</h3>
+          <input type="text" id="journal-title" placeholder="Entry title (optional)" />
+          <textarea id="journal-body" placeholder="Write whatever is on your mind..."></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn" id="publish-entry-btn">Save Entry</button>
+            <button type="button" class="btn secondary" id="save-draft-btn">Save Draft</button>
+            <button type="button" class="btn secondary" id="load-draft-btn">Load Draft</button>
+          </div>
+          <div class="status-msg" id="journal-status"></div>
+        </div>
+
+        <div id="journal-entries"></div>
+      </section>
+    </main>
+
+    <div class="footer-area">
+      <div class="footer-pill">★ Night Space · Link &amp; Journal</div>
+      <button type="button" class="media-toggle-link" id="toggle-media-edit-btn" title="Shortcut: Ctrl/Cmd + Shift + M">
+        Media Controls: Off
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Direct profile image URL
+    const DIRECT_PFP_URL = "https://avatars.githubusercontent.com/u/361633145?s=512&v=4";
+
+    const avatarImg = document.getElementById("avatar-img");
+    if (DIRECT_PFP_URL.trim()) {
+      avatarImg.src = DIRECT_PFP_URL.trim();
+    }
+
+    const STORAGE_KEYS = {
+      notes: "hasin_whiteboard_notes_v1",
+      entries: "hasin_journal_entries_v1",
+      draft: "hasin_journal_draft_v1",
+      mediaControlsVisible: "hasin_media_controls_visible_v1"
+    };
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    // --- Section Navigation ---
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const panels = document.querySelectorAll(".section-panel");
+    const profileShell = document.getElementById("profile-shell");
+
+    navTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = tab.dataset.section;
+        navTabs.forEach((t) => t.classList.toggle("active", t === tab));
+        panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+        profileShell.classList.toggle("wide-mode", targetId === "board-sec");
+      });
+    });
+
+    // --- Sequential Background Audio & Video ---
+    const bgVideo = document.getElementById("bg-video");
+    const trackTitleEl = document.getElementById("track-title");
+    const cornerSoundBtn = document.getElementById("corner-sound-btn");
+    const nextTrackBtn = document.getElementById("next-track-btn");
+    const mediaDrawerBtn = document.getElementById("media-drawer-btn");
+    const mediaDrawer = document.getElementById("media-drawer");
+    const mediaStatus = document.getElementById("media-status");
+    const toggleMediaEditBtn = document.getElementById("toggle-media-edit-btn");
+
+    let mediaControlsVisible = Boolean(readStorage(STORAGE_KEYS.mediaControlsVisible, false));
+
+    function applyMediaControlsVisibility() {
+      mediaDrawerBtn.style.display = mediaControlsVisible ? "inline-block" : "none";
+      if (!mediaControlsVisible) {
+        mediaDrawer.style.display = "none";
+        mediaDrawerBtn.classList.remove("active");
+      }
+      toggleMediaEditBtn.textContent = mediaControlsVisible ? "Media Controls: On" : "Media Controls: Off";
+      toggleMediaEditBtn.classList.toggle("active", mediaControlsVisible);
+    }
+
+    function setMediaControlsVisible(visible) {
+      mediaControlsVisible = visible;
+      writeStorage(STORAGE_KEYS.mediaControlsVisible, mediaControlsVisible);
+      applyMediaControlsVisibility();
+    }
+
+    toggleMediaEditBtn.addEventListener("click", () => {
+      setMediaControlsVisible(!mediaControlsVisible);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "m") {
+        e.preventDefault();
+        setMediaControlsVisible(!mediaControlsVisible);
+      }
+    });
+
+    applyMediaControlsVisibility();
+
+    const videoQueue = ["retro-cyberpunk.1920x1080.mp4"];
+    const playlist = [
+      { title: "Alex Morgan — Lofi Cocktail Bar", src: "alex-morgan-lofi-cocktail-bar-568153.mp3" },
+      { title: "Alex Morgan — Lofi Midnight Club", src: "alex-morgan-lofi-midnight-club-568164.mp3" },
+      { title: "PrettyJohn1 — Lofi Music", src: "prettyjohn1-lofi-lofi-music-587176.mp3" }
+    ];
+
+    let trackIndex = 0;
+    const bgAudio = new Audio();
+    bgAudio.preload = "auto";
+    bgAudio.volume = 0.65;
+    bgAudio.muted = true;
+
+    function updateSoundButton() {
+      const soundOn = !bgAudio.muted && !bgAudio.paused;
+      cornerSoundBtn.textContent = soundOn ? "♪ Mute" : "♪ Unmute";
+      cornerSoundBtn.classList.toggle("active", soundOn);
+    }
+
+    function loadTrack(index, autoPlay) {
+      if (!playlist.length) return;
+      trackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
+      const item = playlist[trackIndex];
+      bgAudio.src = item.src;
+      trackTitleEl.textContent = item.title;
+      if (autoPlay) {
+        bgAudio.play().then(updateSoundButton).catch(() => updateSoundButton());
+      } else {
+        updateSoundButton();
+      }
+    }
+
+    bgAudio.addEventListener("ended", () => {
+      loadTrack(trackIndex + 1, true);
+    });
+
+    bgAudio.addEventListener("error", () => {
+      trackTitleEl.textContent = `Unavailable: ${playlist[trackIndex]?.src || "track"}`;
+      updateSoundButton();
+    });
+
+    cornerSoundBtn.addEventListener("click", () => {
+      if (bgAudio.muted || bgAudio.paused) {
+        bgAudio.muted = false;
+        bgAudio.play().then(updateSoundButton).catch(() => {
+          updateSoundButton();
+          mediaStatus.textContent = "Check that your .mp3 files are in the same folder as index.html.";
+        });
+      } else {
+        bgAudio.muted = true;
+        updateSoundButton();
+      }
+    });
+
+    nextTrackBtn.addEventListener("click", () => {
+      const shouldPlay = !bgAudio.muted;
+      loadTrack(trackIndex + 1, shouldPlay);
+      if (shouldPlay) bgAudio.muted = false;
+      updateSoundButton();
+    });
+
+    mediaDrawerBtn.addEventListener("click", () => {
+      const isOpen = mediaDrawer.style.display !== "none";
+      mediaDrawer.style.display = isOpen ? "none" : "block";
+      mediaDrawerBtn.classList.toggle("active", !isOpen);
+    });
+
+    document.getElementById("add-media-url-btn").addEventListener("click", () => {
+      const url = document.getElementById("new-media-url").value.trim();
+      const type = document.getElementById("new-media-type").value;
+      if (!url) return;
+
+      if (type === "audio") {
+        const name = decodeURIComponent(url.split("/").pop() || "Custom Track");
+        playlist.push({ title: name, src: url });
+        loadTrack(playlist.length - 1, !bgAudio.muted);
+        mediaStatus.textContent = `Added "${name}" to queue.`;
+      } else {
+        videoQueue.push(url);
+        bgVideo.src = url;
+        bgVideo.play().catch(() => {});
+        mediaStatus.textContent = "Updated background video.";
+      }
+      document.getElementById("new-media-url").value = "";
+    });
+
+    document.getElementById("local-media-file").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+
+      if (file.type.startsWith("audio/")) {
+        playlist.push({ title: file.name, src: objectUrl });
+        loadTrack(playlist.length - 1, true);
+        bgAudio.muted = false;
+        updateSoundButton();
+        mediaStatus.textContent = `Playing local audio: ${file.name}`;
+      } else if (file.type.startsWith("video/")) {
+        videoQueue.push(objectUrl);
+        bgVideo.src = objectUrl;
+        bgVideo.play().catch(() => {});
+        mediaStatus.textContent = `Loaded local video: ${file.name}`;
+      }
+    });
+
+    loadTrack(0, false);
+
+    // --- Drop a Msg Whiteboard ---
+    const boardViewport = document.getElementById("board-viewport");
+    const boardCanvas = document.getElementById("whiteboard-canvas");
+    const boardStatus = document.getElementById("board-status");
+
+    let notes = readStorage(STORAGE_KEYS.notes, [
+      {
+        id: "welcome-1",
+        x: 680,
+        y: 420,
+        author: "Visitor",
+        text: "Click anywhere on this big board to leave a note!",
+        time: "pinned"
+      }
+    ]);
+
+    function renderNotes() {
+      boardCanvas.innerHTML = "";
+      notes.forEach((note) => {
+        const el = document.createElement("div");
+        el.className = "sticky-note";
+        el.style.left = `${note.x}px`;
+        el.style.top = `${note.y}px`;
+        el.dataset.id = note.id;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "sticky-del";
+        delBtn.title = "Delete note";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          notes = notes.filter((n) => n.id !== note.id);
+          writeStorage(STORAGE_KEYS.notes, notes);
+          renderNotes();
+        });
+
+        const authorEl = document.createElement("div");
+        authorEl.className = "sticky-author";
+        authorEl.textContent = note.author || "Anon";
+
+        const textEl = document.createElement("div");
+        textEl.className = "sticky-text";
+        textEl.textContent = note.text;
+
+        const timeEl = document.createElement("div");
+        timeEl.className = "sticky-time";
+        timeEl.textContent = note.time || "";
+
+        el.append(delBtn, authorEl, textEl, timeEl);
+
+        el.addEventListener("mousedown", (ev) => {
+          if (ev.target === delBtn) return;
+          ev.stopPropagation();
+          const startX = ev.clientX;
+          const startY = ev.clientY;
+          const origX = note.x;
+          const origY = note.y;
+
+          function onMove(moveEv) {
+            const dx = moveEv.clientX - startX;
+            const dy = moveEv.clientY - startY;
+            note.x = Math.max(12, Math.min(1820, origX + dx));
+            note.y = Math.max(12, Math.min(1260, origY + dy));
+            el.style.left = `${note.x}px`;
+            el.style.top = `${note.y}px`;
+          }
+
+          function onUp() {
+            document.removeEventListener("mousemove", onMove);
+            document.removeEventListener("mouseup", onUp);
+            writeStorage(STORAGE_KEYS.notes, notes);
+          }
+
+          document.addEventListener("mousemove", onMove);
+          document.addEventListener("mouseup", onUp);
+        });
+
+        boardCanvas.appendChild(el);
+      });
+    }
+
+    boardCanvas.addEventListener("click", (e) => {
+      if (e.target.closest(".sticky-note")) return;
+      const rect = boardCanvas.getBoundingClientRect();
+      const x = Math.round(e.clientX - rect.left);
+      const y = Math.round(e.clientY - rect.top);
+
+      const text = window.prompt("Drop a message on the board:");
+      if (!text || !text.trim()) return;
+
+      const author = (window.prompt("Your name or tag (optional):", "Visitor") || "Visitor").trim();
+      const newNote = {
+        id: `n-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        x: Math.max(12, Math.min(1800, x)),
+        y: Math.max(12, Math.min(1240, y)),
+        author: author.slice(0, 28),
+        text: text.trim().slice(0, 240),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      notes.push(newNote);
+      writeStorage(STORAGE_KEYS.notes, notes);
+      renderNotes();
+      boardStatus.textContent = "Note placed on your browser board.";
+    });
+
+    document.getElementById("center-board-btn").addEventListener("click", () => {
+      boardViewport.scrollTo({
+        left: Math.max(0, (boardCanvas.scrollWidth - boardViewport.clientWidth) / 2),
+        top: Math.max(0, (boardCanvas.scrollHeight - boardViewport.clientHeight) / 2),
+        behavior: "smooth"
+      });
+    });
+
+    document.getElementById("clear-board-btn").addEventListener("click", () => {
+      notes = [];
+      writeStorage(STORAGE_KEYS.notes, notes);
+      renderNotes();
+      boardStatus.textContent = "Board cleared.";
+    });
+
+    renderNotes();
+    setTimeout(() => {
+      boardViewport.scrollLeft = (boardCanvas.scrollWidth - boardViewport.clientWidth) / 2;
+      boardViewport.scrollTop = (boardCanvas.scrollHeight - boardViewport.clientHeight) / 2;
+    }, 50);
+
+    // --- Personal Journal (Browser Drafts & Entries) ---
+    const titleInput = document.getElementById("journal-title");
+    const bodyInput = document.getElementById("journal-body");
+    const entriesContainer = document.getElementById("journal-entries");
+    const journalStatus = document.getElementById("journal-status");
+
+    let entries = readStorage(STORAGE_KEYS.entries, []);
+
+    function renderEntries() {
+      entriesContainer.innerHTML = "";
+      if (!entries.length) {
+        entriesContainer.innerHTML = '<p class="hint" style="text-align:center;">No saved journal entries yet.</p>';
+        return;
+      }
+
+      entries.forEach((entry) => {
+        const card = document.createElement("article");
+        card.className = "entry-card";
+
+        const top = document.createElement("div");
+        top.className = "entry-top";
+
+        const tEl = document.createElement("div");
+        tEl.className = "entry-title";
+        tEl.textContent = entry.title || "Untitled Note";
+
+        const dEl = document.createElement("div");
+        dEl.className = "entry-date";
+        dEl.textContent = entry.date;
+
+        top.append(tEl, dEl);
+
+        const pEl = document.createElement("p");
+        pEl.className = "entry-body";
+        pEl.textContent = entry.body;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          entries = entries.filter((item) => item.id !== entry.id);
+          writeStorage(STORAGE_KEYS.entries, entries);
+          renderEntries();
+        });
+
+        card.append(top, pEl, delBtn);
+        entriesContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById("publish-entry-btn").addEventListener("click", () => {
+      const body = bodyInput.value.trim();
+      const title = titleInput.value.trim();
+      if (!body) {
+        journalStatus.textContent = "Write something before saving an entry.";
+        return;
+      }
+
+      entries.unshift({
+        id: `j-${Date.now()}`,
+        title,
+        body,
+        date: new Date().toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })
+      });
+      writeStorage(STORAGE_KEYS.entries, entries);
+      localStorage.removeItem(STORAGE_KEYS.draft);
+      titleInput.value = "";
+      bodyInput.value = "";
+      journalStatus.textContent = "Saved to browser journal.";
+      renderEntries();
+    });
+
+    document.getElementById("save-draft-btn").addEventListener("click", () => {
+      writeStorage(STORAGE_KEYS.draft, {
+        title: titleInput.value,
+        body: bodyInput.value
+      });
+      journalStatus.textContent = "Draft saved in browser.";
+    });
+
+    document.getElementById("load-draft-btn").addEventListener("click", () => {
+      const saved = readStorage(STORAGE_KEYS.draft, null);
+      if (!saved) {
+        journalStatus.textContent = "No saved draft found.";
+        return;
+      }
+      titleInput.value = saved.title || "";
+      bodyInput.value = saved.body || "";
+      journalStatus.textContent = "Draft loaded.";
+    });
+
+    renderEntries();
+  </script>
+</body>
+</html>
